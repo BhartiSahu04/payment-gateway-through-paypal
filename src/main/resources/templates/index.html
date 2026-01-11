@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | PayPal Integration</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #0070ba;
+            --secondary-blue: #1546a0;
+            --bg-light: #f6f9fc;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 112, 186, 0.1);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            border-top: 5px solid var(--primary-blue);
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Header Styling */
+        .card-header-custom {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .paypal-logo {
+            color: var(--primary-blue);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            background-color: #fdfdfd;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(0, 112, 186, 0.1);
+        }
+
+        .input-group-text {
+            background-color: #e9ecef;
+            border: 1px solid #dee2e6;
+            border-radius: 10px 0 0 10px;
+            color: #495057;
+        }
+
+        .form-control.input-with-group {
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Button Styling */
+        .btn-paypal {
+            background-color: var(--primary-blue);
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 112, 186, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-paypal:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 112, 186, 0.4);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="payment-card">
+    <div class="card-header-custom">
+        <i class="fab fa-paypal paypal-logo"></i>
+        <h1>Secure Checkout</h1>
+        <p class="text-muted small">Complete your transaction safely</p>
+    </div>
+
+    <form method="post" action="/payment/create">
+
+        <div class="mb-3">
+            <label for="method" class="form-label">Payment Method</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-wallet"></i></span>
+                <input id="method" type="text" class="form-control input-with-group bg-white"
+                       name="method" value="Paypal" readonly>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-7">
+                <label for="amount" class="form-label">Amount</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-dollar-sign"></i></span>
+                    <input id="amount" type="number" step="0.01" class="form-control input-with-group"
+                           name="amount" value="10.00" required>
+                </div>
+            </div>
+            <div class="col-5">
+                <label for="currency" class="form-label">Currency</label>
+                <select class="form-select" id="currency" name="currency">
+                    <option value="USD" selected>USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label for="description" class="form-label">Description</label>
+            <input id="description" type="text" class="form-control"
+                   name="description" placeholder="What are you paying for?">
+        </div>
+
+        <button type="submit" class="btn btn-paypal">
+            <i class="fab fa-paypal me-2"></i> Pay Now
+        </button>
+
+        <div class="text-center mt-3">
+            <small class="text-muted"><i class="fas fa-lock me-1"></i> SSL Encrypted Transaction</small>
+        </div>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

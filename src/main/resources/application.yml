@@ -1,0 +1,7 @@
+paypal:
+  client-id: AXIEPQIw5TxeHk7XEWeGUrHpgh0aapHrw2mVEOUGEwbKGA_5LUIYKOv7_lDIHE1ooSF-1aZo2FqFwp3s
+  client-secret: ENOySBWJIso1hP1vNkfh4oKKdLlLVlnluiJBK5NvzMkkx2GQrHlOmKd923gxRGPj3K9ENbzRU03kjTXQ
+  mode: sandbox
+
+server:
+  port: 8085
